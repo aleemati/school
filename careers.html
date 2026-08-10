@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers – Sunrise Academy</title>
+  <meta name="description" content="Join the Sunrise Academy team. View current job openings and apply for positions in teaching, administration, and support roles.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar solid" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Sunrise Academy</span>
+        <span class="nav-logo-tagline">Est. 1985 · New Delhi</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="careers.html" class="active">Careers</a></li>
+      <li><a href="admin/login.html" class="nav-cta"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="notice-ticker">
+  <div class="ticker-label"><i class="fas fa-bullhorn"></i> NOTICES</div>
+  <div class="ticker-track"><div class="ticker-text" id="tickerText">Loading...</div></div>
+</div>
+
+<div class="page-header" style="margin-top:calc(var(--nav-height) + 36px);">
+  <div class="container page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span style="color:rgba(255,255,255,0.7);">Careers</span>
+    </div>
+    <h1>Join Our <span style="color:var(--accent);">Team</span></h1>
+    <p class="lead">Be part of an institution that's shaping the future of education in India.</p>
+  </div>
+</div>
+
+<!-- Why Join Us -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">💼 Why Sunrise Academy</div>
+      <h2 class="section-title">A Great Place to <span>Grow</span></h2>
+      <p class="section-subtitle">We offer a collaborative, rewarding environment where educators and staff can thrive professionally and personally.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card animate-on-scroll delay-1" style="padding:28px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:14px;">💰</div>
+        <h4 style="font-size:1rem;">Competitive Salary</h4>
+        <p style="font-size:0.84rem;margin:0;">Industry-leading pay scales with performance incentives and annual increments.</p>
+      </div>
+      <div class="card animate-on-scroll delay-2" style="padding:28px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:14px;">📈</div>
+        <h4 style="font-size:1rem;">Career Growth</h4>
+        <p style="font-size:0.84rem;margin:0;">Clear promotion pathways, leadership development, and professional training programmes.</p>
+      </div>
+      <div class="card animate-on-scroll delay-3" style="padding:28px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:14px;">🏥</div>
+        <h4 style="font-size:1rem;">Health Benefits</h4>
+        <p style="font-size:0.84rem;margin:0;">Comprehensive medical insurance for employees and their families.</p>
+      </div>
+      <div class="card animate-on-scroll delay-4" style="padding:28px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:14px;">🎓</div>
+        <h4 style="font-size:1rem;">Learning Culture</h4>
+        <p style="font-size:0.84rem;margin:0;">Regular workshops, seminars, and access to the latest educational research and tools.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Current Openings -->
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">🔍 Open Positions</div>
+      <h2 class="section-title">Current <span>Vacancies</span></h2>
+      <p class="section-subtitle">We are looking for passionate, dedicated individuals to join our growing family.</p>
+    </div>
+    <div id="careersGrid" style="display:flex;flex-direction:column;gap:20px;"></div>
+  </div>
+</section>
+
+<!-- Application Form -->
+<section class="section" style="background:var(--white);">
+  <div class="container" style="max-width:900px;">
+    <div class="apply-form-wrap animate-on-scroll">
+      <h3>Apply Now</h3>
+      <p class="sub">Submit your application and we'll get back to you within 5–7 business days.</p>
+      <form id="applyForm">
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-group label" for="applyName" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Full Name *</label>
+            <input type="text" id="applyName" name="fullName" required class="form-control" placeholder="Your full name">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="applyEmail" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Email Address *</label>
+            <input type="email" id="applyEmail" name="email" required class="form-control" placeholder="your@email.com">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="applyPhone" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Phone Number *</label>
+            <input type="tel" id="applyPhone" name="phone" required class="form-control" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="applyPosition" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Position Applied For *</label>
+            <select id="applyPosition" name="position" required class="form-control">
+              <option value="">Select a position</option>
+              <option>PGT – Physics</option>
+              <option>PGT – Mathematics</option>
+              <option>PGT – English</option>
+              <option>TGT – Social Studies</option>
+              <option>TGT – Science</option>
+              <option>Primary Teacher</option>
+              <option>Librarian</option>
+              <option>Administrative Staff</option>
+              <option>Sports Coach</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="applyExp" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Years of Experience</label>
+            <input type="number" id="applyExp" name="experience" class="form-control" placeholder="e.g. 5" min="0">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="applyQual" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Highest Qualification</label>
+            <input type="text" id="applyQual" name="qualification" class="form-control" placeholder="e.g. M.Sc., B.Ed.">
+          </div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label for="applyMsg" style="color:rgba(255,255,255,0.85);display:block;font-weight:600;font-size:0.85rem;margin-bottom:8px;">Cover Letter / Message</label>
+          <textarea id="applyMsg" name="message" class="form-control" rows="5" placeholder="Tell us about yourself and why you want to join Sunrise Academy..."></textarea>
+        </div>
+        <div id="applySuccess" style="display:none;background:rgba(40,167,69,0.15);border:1px solid rgba(40,167,69,0.3);border-radius:10px;padding:14px;color:#a8ffb8;margin-bottom:16px;font-size:0.9rem;">
+          <i class="fas fa-check-circle" style="margin-right:8px;"></i>Your application has been submitted successfully! We will contact you soon.
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:15px;">
+          <i class="fas fa-paper-plane"></i> Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex;">
+          <div class="nav-logo-icon">S</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name footer-school-name">Sunrise Academy</span>
+            <span class="nav-logo-tagline footer-tagline">Illuminating Minds, Shaping Futures</span>
+          </div>
+        </a>
+        <p>A premier educational institution in New Delhi since <span class="footer-since">1985</span>.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="results.html">Results</a></li></ul></div>
+      <div class="footer-col"><h4>Open Positions</h4><ul><li><a href="#">Teaching Staff</a></li><li><a href="#">Administrative</a></li><li><a href="#">Support Staff</a></li><li><a href="#">Sports Coaches</a></li></ul></div>
+      <div class="footer-col">
+        <h4>Contact HR</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span class="footer-address">14, Knowledge Park, New Delhi – 110001</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span class="footer-phone">+91 11 2345 6789</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hr@sunriseacademy.edu.in</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="index.html">Sunrise Academy</a>. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent);"></i> for Education</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const JOBS = [
+  { title: 'PGT – Physics', dept: 'Science Department', type: 'Full-Time', exp: '3+ Years', deadline: 'Sep 30, 2025', desc: 'We are looking for an enthusiastic and experienced Physics teacher for Classes XI & XII (CBSE). The ideal candidate should have a strong command of concepts and the ability to inspire students.', quals: ['M.Sc. Physics + B.Ed.', 'Min. 3 years teaching experience', 'Excellent communication skills'] },
+  { title: 'PGT – Mathematics', dept: 'Mathematics Department', type: 'Full-Time', exp: '5+ Years', deadline: 'Sep 15, 2025', desc: 'Senior Mathematics teacher for Classes XI & XII. Must have a track record of excellent board results and experience with competitive exam preparation.', quals: ['M.Sc. Mathematics + B.Ed.', 'Min. 5 years experience', 'Experience with JEE/NEET coaching preferred'] },
+  { title: 'TGT – English', dept: 'Languages Department', type: 'Full-Time', exp: '2+ Years', deadline: 'Oct 5, 2025', desc: 'Passionate English teacher for Classes VI–X. Should be able to nurture reading, writing, and communication skills with creative teaching methodologies.', quals: ['M.A. English + B.Ed.', 'Min. 2 years experience', 'Creative and student-focused approach'] },
+  { title: 'Librarian', dept: 'Library & Resources', type: 'Full-Time', exp: '3+ Years', deadline: 'Sep 20, 2025', desc: 'Manage and develop our library of 25,000+ books. Responsible for digital catalogue management, student reading programmes, and resource procurement.', quals: ['B.Lib./M.Lib.', 'Proficiency in library software', 'Knowledge of digital resources'] },
+  { title: 'Sports Coach – Cricket', dept: 'Sports Department', type: 'Full-Time', exp: '5+ Years', deadline: 'Oct 15, 2025', desc: 'Experienced cricket coach to train students at school and district levels. Must have formal coaching certification and experience in developing young talent.', quals: ['Formal cricket coaching certificate', 'Min. 5 years coaching experience', 'Experience with youth cricket teams'] },
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('careersGrid');
+  grid.innerHTML = JOBS.map((job, i) => `
+    <div class="career-card animate-on-scroll delay-${(i%4)+1}">
+      <div class="career-card-head">
+        <div>
+          <div class="career-title">${job.title}</div>
+          <div class="career-dept"><i class="fas fa-building" style="margin-right:5px;color:var(--accent);"></i>${job.dept}</div>
+        </div>
+        <span class="badge badge-normal" style="white-space:nowrap;">${job.type}</span>
+      </div>
+      <div class="career-meta">
+        <span class="career-meta-item"><i class="fas fa-clock"></i> ${job.exp} Experience</span>
+        <span class="career-meta-item"><i class="fas fa-calendar-alt"></i> Deadline: ${job.deadline}</span>
+      </div>
+      <div class="career-desc">${job.desc}</div>
+      <div style="margin-bottom:18px;">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:8px;">Requirements:</div>
+        <ul style="display:flex;flex-direction:column;gap:5px;">
+          ${job.quals.map(q => `<li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);font-size:0.75rem;"></i>${q}</li>`).join('')}
+        </ul>
+      </div>
+      <a href="#applyForm" class="btn btn-dark btn-sm" onclick="document.getElementById('applyPosition').value='${job.title}'">
+        <i class="fas fa-paper-plane"></i> Apply for this Position
+      </a>
+    </div>`).join('');
+
+  initScrollAnimate();
+
+  document.getElementById('applyForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('applySuccess').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => document.getElementById('applySuccess').style.display = 'none', 6000);
+  });
+});
+</script>
+</body>
+</html>

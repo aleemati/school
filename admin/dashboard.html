@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Sunrise Academy Admin</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">S</div>
+      <div class="sidebar-logo-text">
+        <strong>Sunrise Academy</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="notices.html"><i class="fas fa-bell"></i> Notices</a>
+      <a href="gallery-images.html"><i class="fas fa-images"></i> Image Gallery</a>
+      <a href="gallery-videos.html"><i class="fas fa-video"></i> Video Gallery</a>
+      <a href="faculty.html"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+      <a href="results.html"><i class="fas fa-chart-bar"></i> Results</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Website</a>
+      <a href="#" id="logoutBtn" style="margin-top:6px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-sub" id="dateDisplay"></div>
+      </div>
+      <div class="topbar-right">
+        <a href="../index.html" target="_blank" class="topbar-view-site">
+          <i class="fas fa-globe"></i> View Site
+        </a>
+        <div class="topbar-avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Stats Cards -->
+      <div class="dash-grid" style="margin-bottom:32px;">
+        <div class="dash-card">
+          <div class="dash-card-icon dash-icon-blue"><i class="fas fa-bell"></i></div>
+          <div>
+            <span class="dash-card-num" id="dashNotices">0</span>
+            <div class="dash-card-label">Total Notices</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon dash-icon-gold"><i class="fas fa-images"></i></div>
+          <div>
+            <span class="dash-card-num" id="dashImages">0</span>
+            <div class="dash-card-label">Gallery Images</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon dash-icon-green"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div>
+            <span class="dash-card-num" id="dashFaculty">0</span>
+            <div class="dash-card-label">Faculty Members</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon dash-icon-purple"><i class="fas fa-video"></i></div>
+          <div>
+            <span class="dash-card-num" id="dashVideos">0</span>
+            <div class="dash-card-label">Gallery Videos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-table-wrap" style="margin-bottom:28px;padding:24px;">
+        <h3 style="font-size:1rem;font-weight:700;color:#0D1B3E;margin-bottom:20px;"><i class="fas fa-bolt" style="color:#F5A623;margin-right:8px;"></i>Quick Actions</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="notices.html" class="admin-btn admin-btn-primary"><i class="fas fa-plus"></i> Add Notice</a>
+          <a href="gallery-images.html" class="admin-btn admin-btn-accent"><i class="fas fa-upload"></i> Upload Image</a>
+          <a href="gallery-videos.html" class="admin-btn admin-btn-primary"><i class="fas fa-film"></i> Add Video</a>
+          <a href="faculty.html" class="admin-btn admin-btn-accent"><i class="fas fa-user-plus"></i> Add Faculty</a>
+          <a href="results.html" class="admin-btn admin-btn-primary"><i class="fas fa-chart-line"></i> Add Result</a>
+          <a href="settings.html" class="admin-btn" style="background:#e9ecef;color:#495057;"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+      </div>
+
+      <!-- Recent Notices Table -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-head">
+          <h3><i class="fas fa-bell" style="color:#F5A623;margin-right:8px;"></i>Recent Notices</h3>
+          <a href="notices.html" class="admin-btn admin-btn-sm admin-btn-primary"><i class="fas fa-arrow-right"></i> Manage All</a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentNotices">
+              <tr><td colspan="4" style="text-align:center;color:#adb5bd;padding:30px;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  adminGuard();
+  initDashboard();
+
+  document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', e => {
+    e.preventDefault();
+    DB.logout();
+    window.location.replace('login.html');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunrise Academy – Illuminating Minds, Shaping Futures</title>
+  <meta name="description" content="Sunrise Academy is a premier educational institution in New Delhi, offering excellence in academics, sports, and cultural activities since 1985.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Sunrise Academy</span>
+        <span class="nav-logo-tagline">Est. 1985 · New Delhi</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="admin/login.html" class="nav-cta"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ NOTICE TICKER ═══ -->
+<div class="notice-ticker">
+  <div class="ticker-label"><i class="fas fa-bullhorn"></i> NOTICES</div>
+  <div class="ticker-track">
+    <div class="ticker-text" id="tickerText">Loading...</div>
+  </div>
+</div>
+
+<!-- ═══ HERO SLIDER ═══ -->
+<section class="hero" style="margin-top:calc(var(--nav-height) + 36px);">
+  <div class="slider-track" id="sliderTrack"></div>
+  <button class="slider-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+  <button class="slider-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  <div class="slider-dots" id="sliderDots"></div>
+  <div class="slider-counter" id="sliderCounter"></div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<section class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <i class="fas fa-user-graduate stat-icon"></i>
+      <span class="stat-num" data-count="3500">0</span>
+      <span class="stat-label">Happy Students</span>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-chalkboard-teacher stat-icon"></i>
+      <span class="stat-num" data-count="120">0</span>
+      <span class="stat-label">Expert Faculty</span>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-trophy stat-icon"></i>
+      <span class="stat-num" data-count="40">0</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-chart-line stat-icon"></i>
+      <span class="stat-num" data-count="98.7">0</span>
+      <span class="stat-label">% Board Pass Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NOTICES SECTION ═══ -->
+<section class="section notices-section">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">📢 Latest Updates</div>
+      <h2 class="section-title">Notices & <span>Announcements</span></h2>
+      <p class="section-subtitle">Stay informed with the latest school updates, events, and important notifications.</p>
+    </div>
+    <div class="notices-grid">
+      <div>
+        <div class="notice-list" id="noticeList"></div>
+      </div>
+      <div class="notice-sidebar animate-on-scroll delay-3">
+        <h3><i class="fas fa-link" style="color:var(--accent);margin-right:10px;"></i>Quick Links</h3>
+        <div class="quick-links">
+          <a href="results.html" class="quick-link-btn"><i class="fas fa-chart-bar"></i> View Results</a>
+          <a href="faculty.html" class="quick-link-btn"><i class="fas fa-users"></i> Our Faculty</a>
+          <a href="gallery.html" class="quick-link-btn"><i class="fas fa-images"></i> Photo Gallery</a>
+          <a href="careers.html" class="quick-link-btn"><i class="fas fa-briefcase"></i> Career Openings</a>
+          <a href="about.html"   class="quick-link-btn"><i class="fas fa-info-circle"></i> About School</a>
+          <a href="admin/login.html" class="quick-link-btn"><i class="fas fa-user-shield"></i> Admin Panel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRINCIPAL MESSAGE ═══ -->
+<section class="section principal-section">
+  <div class="container">
+    <div class="principal-grid">
+      <div class="principal-img-wrap animate-on-scroll">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Principal Dr. Rajesh Kumar Sharma">
+        <div class="principal-badge-float">
+          <div class="num">28+</div>
+          <div class="lbl">Years in<br>Education</div>
+        </div>
+      </div>
+      <div class="principal-content animate-on-scroll delay-2">
+        <div class="section-badge">From the Desk of Principal</div>
+        <h2 class="section-title">A Message of <span>Inspiration</span></h2>
+        <p>Dear Students, Parents, and Well-Wishers,</p>
+        <p>At Sunrise Academy, we believe that education is not merely the transfer of knowledge—it is the ignition of curiosity, the cultivation of character, and the empowerment of every child to realise their fullest potential.</p>
+        <blockquote class="principal-quote">
+          "We do not just teach subjects—we shape dreamers, thinkers, and leaders who will illuminate the world."
+        </blockquote>
+        <p>Our dedicated faculty, state-of-the-art facilities, and holistic curriculum are designed to nurture every dimension of a student's growth — academic, social, physical, and emotional.</p>
+        <div class="principal-sig">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">
+            <strong>Dr. Rajesh Kumar Sharma</strong>
+            <span>Principal, Sunrise Academy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">Why Sunrise Academy</div>
+      <h2 class="section-title" style="color:var(--white);">Excellence in Every <span>Dimension</span></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.6);">We are committed to delivering the finest education with unparalleled facilities and a world-class learning environment.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h4>Academic Excellence</h4>
+        <p>Consistently achieving 98%+ board results with a rigorous, CBSE-aligned curriculum that challenges and inspires.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-icon"><i class="fas fa-flask"></i></div>
+        <h4>Modern Laboratories</h4>
+        <p>Fully equipped Physics, Chemistry, Biology, and Computer labs for hands-on, experiential learning.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-icon"><i class="fas fa-futbol"></i></div>
+        <h4>Sports & Athletics</h4>
+        <p>Championship-level sports facilities with professional coaches to nurture champions at state and national levels.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-icon"><i class="fas fa-music"></i></div>
+        <h4>Arts & Culture</h4>
+        <p>Vibrant music, dance, drama, and art programmes that encourage creativity and self-expression.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h4>Safe Environment</h4>
+        <p>24/7 CCTV surveillance, trained security staff, and strict anti-bullying policies for a safe campus.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-icon"><i class="fas fa-bus"></i></div>
+        <h4>Transport Facility</h4>
+        <p>GPS-tracked school buses covering all major areas of the city, ensuring safe and timely commutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY PREVIEW ═══ -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-badge">📸 Visual Stories</div>
+      <h2 class="section-title">Life at <span>Sunrise Academy</span></h2>
+      <p class="section-subtitle">A glimpse into our vibrant campus life, events, and achievements.</p>
+    </div>
+    <div class="gallery-grid" id="homeGalleryGrid"></div>
+    <div style="text-align:center;margin-top:40px;" class="animate-on-scroll">
+      <a href="gallery.html" class="btn btn-dark"><i class="fas fa-images"></i> View Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ═══ -->
+<section style="background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);padding:70px 0;">
+  <div class="container" style="text-align:center;">
+    <h2 style="color:var(--primary);font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:16px;" class="animate-on-scroll">
+      Ready to Join the Sunrise Family?
+    </h2>
+    <p style="color:rgba(13,27,62,0.75);font-size:1.05rem;max-width:600px;margin:0 auto 32px;" class="animate-on-scroll delay-1">
+      Admissions open for Academic Year 2025-26. Limited seats available across all classes.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="animate-on-scroll delay-2">
+      <a href="about.html" class="btn btn-dark"><i class="fas fa-file-alt"></i> Know More</a>
+      <a href="careers.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary);"><i class="fas fa-phone"></i> Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex;">
+          <div class="nav-logo-icon">S</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name footer-school-name">Sunrise Academy</span>
+            <span class="nav-logo-tagline footer-tagline">Illuminating Minds, Shaping Futures</span>
+          </div>
+        </a>
+        <p>A premier educational institution in the heart of New Delhi, dedicated to nurturing excellence and developing future leaders since <span class="footer-since">1985</span>.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="#">Primary School</a></li>
+          <li><a href="#">Middle School</a></li>
+          <li><a href="#">Secondary</a></li>
+          <li><a href="#">Senior Secondary</a></li>
+          <li><a href="#">CBSE Curriculum</a></li>
+          <li><a href="#">Extra Curricular</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span class="footer-address">14, Knowledge Park, New Delhi – 110001</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span class="footer-phone">+91 11 2345 6789</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <span class="footer-email">info@sunriseacademy.edu.in</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Mon – Sat: 8:00 AM – 4:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="index.html">Sunrise Academy</a>. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent);"></i> for Education</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/slider.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const settings = DB.getSettings();
+  document.title = `${settings.schoolName} – ${settings.tagline}`;
+
+  // Render notices
+  const noticeList = document.getElementById('noticeList');
+  if (noticeList) {
+    const notices = DB.getNotices().slice(0, 5);
+    noticeList.innerHTML = notices.map((n, i) => `
+      <div class="notice-card ${n.priority} animate-on-scroll delay-${(i%4)+1}">
+        <div class="notice-card-head">
+          <div class="notice-title">${n.title}</div>
+          <span class="badge badge-${n.priority}">${n.priority.toUpperCase()}</span>
+        </div>
+        <div class="notice-body">${n.content}</div>
+        <div class="notice-meta">
+          <span class="notice-date"><i class="fas fa-calendar-alt"></i> ${formatDate(n.date)}</span>
+          ${n.pdfData ? `<a href="${n.pdfData}" download="${n.pdfName || 'notice.pdf'}" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(220,53,69,0.08);border:1px solid rgba(220,53,69,0.2);border-radius:20px;color:#c82333;font-size:0.75rem;font-weight:700;text-decoration:none;transition:0.2s;" onmouseover="this.style.background='rgba(220,53,69,0.15)'" onmouseout="this.style.background='rgba(220,53,69,0.08)'"><i class="fas fa-file-pdf"></i> Download PDF</a>` : ''}
+        </div>
+      </div>`).join('');
+    initScrollAnimate();
+  }
+
+  // Home gallery preview (8 images)
+  const homeGrid = document.getElementById('homeGalleryGrid');
+  if (homeGrid) {
+    const images = DB.getImages().slice(0, 8);
+    homeGrid.innerHTML = images.map((img, i) => `
+      <div class="gallery-item animate-on-scroll">
+        <img src="${img.url}" alt="${img.caption}" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400'">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-cat">${img.category}</div>
+          <div class="gallery-item-caption">${img.caption}</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-expand"></i></div>
+      </div>`).join('');
+    homeGrid.querySelectorAll('.gallery-item').forEach(el => {
+      el.addEventListener('click', () => window.location.href = 'gallery.html');
+    });
+    initScrollAnimate();
+  }
+});
+</script>
+</body>
+</html>

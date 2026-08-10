@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery – Sunrise Academy</title>
+  <meta name="description" content="Explore photos and videos from Sunrise Academy's campus, events, sports, and academic life.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar solid" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Sunrise Academy</span>
+        <span class="nav-logo-tagline">Est. 1985 · New Delhi</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="admin/login.html" class="nav-cta"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="notice-ticker">
+  <div class="ticker-label"><i class="fas fa-bullhorn"></i> NOTICES</div>
+  <div class="ticker-track"><div class="ticker-text" id="tickerText">Loading...</div></div>
+</div>
+
+<!-- Page Header -->
+<div class="page-header" style="margin-top:calc(var(--nav-height) + 36px);">
+  <div class="container page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span style="color:rgba(255,255,255,0.7);">Gallery</span>
+    </div>
+    <h1>Our <span style="color:var(--accent);">Gallery</span></h1>
+    <p class="lead">Moments that define our vibrant school life — from academics to athletics.</p>
+  </div>
+</div>
+
+<!-- Gallery Tabs -->
+<section class="section" style="background:var(--white);padding-bottom:0;">
+  <div class="container">
+    <div class="tabs" id="mainGalleryTabs">
+      <button class="tab-btn active" data-tab="images"><i class="fas fa-images"></i> &nbsp;Photo Gallery</button>
+      <button class="tab-btn" data-tab="videos"><i class="fas fa-video"></i> &nbsp;Video Gallery</button>
+    </div>
+  </div>
+</section>
+
+<!-- Image Gallery -->
+<section class="section" id="imageSection" style="background:var(--white);padding-top:0;">
+  <div class="container">
+    <div class="section-header animate-on-scroll" style="margin-bottom:30px;">
+      <div class="section-badge">📸 Photos</div>
+      <h2 class="section-title">Photo <span>Gallery</span></h2>
+      <p class="section-subtitle">Filter by category and click any photo to view in full screen.</p>
+    </div>
+    <div class="tabs" id="galleryTabs" style="margin-bottom:30px;"></div>
+    <div class="gallery-grid" id="imageGalleryGrid"></div>
+  </div>
+</section>
+
+<!-- Video Gallery -->
+<section class="section" id="videoSection" style="display:none;background:var(--off-white);padding-top:0;">
+  <div class="container">
+    <div class="section-header animate-on-scroll" style="margin-bottom:30px;">
+      <div class="section-badge">🎬 Videos</div>
+      <h2 class="section-title">Video <span>Gallery</span></h2>
+      <p class="section-subtitle">Watch our school events, programmes, and activities come to life.</p>
+    </div>
+    <div class="video-grid" id="videoGalleryGrid"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex;">
+          <div class="nav-logo-icon">S</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name footer-school-name">Sunrise Academy</span>
+            <span class="nav-logo-tagline footer-tagline">Illuminating Minds, Shaping Futures</span>
+          </div>
+        </a>
+        <p>A premier educational institution in New Delhi, dedicated to nurturing excellence since <span class="footer-since">1985</span>.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gallery</h4>
+        <ul>
+          <li><a href="#">Campus Photos</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Sports Day</a></li>
+          <li><a href="#">Annual Function</a></li>
+          <li><a href="#">Video Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span class="footer-address">14, Knowledge Park, New Delhi – 110001</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span class="footer-phone">+91 11 2345 6789</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span class="footer-email">info@sunriseacademy.edu.in</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="index.html">Sunrise Academy</a>. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent);"></i> for Education</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/gallery.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const mainTabs = document.getElementById('mainGalleryTabs');
+  const imgSec   = document.getElementById('imageSection');
+  const vidSec   = document.getElementById('videoSection');
+
+  mainTabs.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    mainTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.tab === 'images') {
+      imgSec.style.display = 'block';
+      vidSec.style.display = 'none';
+    } else {
+      imgSec.style.display = 'none';
+      vidSec.style.display = 'block';
+    }
+    initScrollAnimate();
+  });
+});
+</script>
+</body>
+</html>

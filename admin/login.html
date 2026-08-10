@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login – Sunrise Academy</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .login-page-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #080f22 0%, #0D1B3E 50%, #1a2d5a 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; position: relative; overflow: hidden;
+    }
+    .login-page-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .login-card { position: relative; z-index: 1; }
+    .pw-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #adb5bd; transition: 0.2s; background: none; border: none; font-size: 1rem; }
+    .pw-toggle:hover { color: #0D1B3E; }
+    .pw-wrap { position: relative; }
+  </style>
+</head>
+<body>
+<div class="login-page-bg">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">S</div>
+      <h2>Sunrise Academy</h2>
+      <p>Admin Panel — Please sign in to continue</p>
+    </div>
+
+    <div class="login-error" id="loginError">
+      <i class="fas fa-exclamation-triangle" style="margin-right:8px;"></i>
+      Incorrect password. Please try again.
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="admin-label" for="loginPassword">Admin Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassword" name="password" class="admin-input" placeholder="Enter admin password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" id="pwToggle"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="login-submit" id="loginBtn">
+        <i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Sign In to Admin Panel
+      </button>
+    </form>
+
+    <p class="login-back">
+      <a href="../index.html"><i class="fas fa-arrow-left" style="margin-right:6px;"></i>Back to Website</a>
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:#adb5bd;margin-top:12px;">
+      Default password: <code style="background:#f0f2f8;padding:2px 6px;border-radius:4px;color:#0D1B3E;">admin123</code>
+    </p>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Already logged in?
+  if (DB.checkAuth()) window.location.replace('dashboard.html');
+
+  const form     = document.getElementById('loginForm');
+  const errDiv   = document.getElementById('loginError');
+  const pwToggle = document.getElementById('pwToggle');
+  const pwInput  = document.getElementById('loginPassword');
+  const loginBtn = document.getElementById('loginBtn');
+
+  // Toggle password visibility
+  pwToggle.addEventListener('click', () => {
+    const isPass = pwInput.type === 'password';
+    pwInput.type = isPass ? 'text' : 'password';
+    pwToggle.querySelector('i').className = isPass ? 'fas fa-eye-slash' : 'fas fa-eye';
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const pass = pwInput.value;
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:8px;"></i>Signing in...';
+
+    setTimeout(() => {
+      if (DB.login(pass)) {
+        window.location.replace('dashboard.html');
+      } else {
+        errDiv.classList.add('show');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Sign In to Admin Panel';
+        pwInput.value = '';
+        pwInput.focus();
+        setTimeout(() => errDiv.classList.remove('show'), 4000);
+      }
+    }, 600);
+  });
+});
+</script>
+</body>
+</html>

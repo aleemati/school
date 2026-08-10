@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Faculty – Sunrise Academy Admin</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">S</div>
+      <div class="sidebar-logo-text"><strong>Sunrise Academy</strong><span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="notices.html"><i class="fas fa-bell"></i> Notices</a>
+      <a href="gallery-images.html"><i class="fas fa-images"></i> Image Gallery</a>
+      <a href="gallery-videos.html"><i class="fas fa-video"></i> Video Gallery</a>
+      <a href="faculty.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+      <a href="results.html"><i class="fas fa-chart-bar"></i> Results</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Website</a>
+      <a href="#" id="logoutBtn" style="margin-top:6px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Manage Faculty</div>
+        <div class="topbar-sub">Add, edit and remove faculty members</div>
+      </div>
+      <div class="topbar-right">
+        <a href="../faculty.html" target="_blank" class="topbar-view-site"><i class="fas fa-external-link-alt"></i> View Faculty</a>
+        <div class="topbar-avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Add/Edit Form -->
+      <div class="admin-form-card" style="margin-bottom:28px;" id="facultyForm_wrap">
+        <div class="admin-form-head">
+          <h3 id="facultyFormTitle"><i class="fas fa-user-plus" style="color:#F5A623;margin-right:8px;"></i>Add Faculty Member</h3>
+        </div>
+        <div class="admin-form-body">
+          <form id="facultyForm">
+            <div class="admin-form-grid" style="margin-bottom:16px;">
+              <div>
+                <label class="admin-label">Full Name *</label>
+                <input type="text" name="fname" class="admin-input" required placeholder="Dr. / Mr. / Mrs. Full Name">
+              </div>
+              <div>
+                <label class="admin-label">Designation *</label>
+                <input type="text" name="designation" class="admin-input" required placeholder="e.g. Principal, PGT, TGT">
+              </div>
+              <div>
+                <label class="admin-label">Department *</label>
+                <input type="text" name="department" class="admin-input" required placeholder="e.g. Science, Mathematics">
+              </div>
+              <div>
+                <label class="admin-label">Qualification *</label>
+                <input type="text" name="qualification" class="admin-input" required placeholder="e.g. M.Sc., B.Ed.">
+              </div>
+              <div>
+                <label class="admin-label">Experience</label>
+                <input type="text" name="experience" class="admin-input" placeholder="e.g. 10 Years">
+              </div>
+              <div>
+                <label class="admin-label">Photo URL (optional)</label>
+                <input type="url" name="photoUrl" id="photoUrl" class="admin-input" placeholder="https://...">
+              </div>
+            </div>
+            <!-- Photo upload -->
+            <div style="margin-bottom:16px;">
+              <label class="admin-label">Upload Photo (optional — overrides URL above)</label>
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div class="upload-zone" style="flex:1;padding:16px;position:relative;overflow:hidden;">
+                  <input type="file" id="facultyPhoto" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2;">
+                  <i class="fas fa-camera" style="font-size:1.4rem;color:#adb5bd;display:block;margin-bottom:6px;"></i>
+                  <p style="font-size:0.8rem;color:#adb5bd;margin:0;">Click to upload photo</p>
+                </div>
+                <img id="facultyPhotoPreview" src="" alt="Preview" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:none;border:3px solid #e9ecef;">
+              </div>
+            </div>
+            <div style="margin-bottom:20px;">
+              <label class="admin-label">Bio / Profile Summary</label>
+              <textarea name="bio" class="admin-textarea" placeholder="Brief professional bio of the faculty member..."></textarea>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="submit" class="admin-btn admin-btn-primary" style="flex:1;justify-content:center;">
+                <i class="fas fa-save"></i> Save Faculty Member
+              </button>
+              <button type="button" class="admin-btn admin-btn-danger" id="facultyCancelEdit" style="display:none;">
+                <i class="fas fa-times"></i> Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Faculty Table -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-head">
+          <h3><i class="fas fa-users" style="color:#F5A623;margin-right:8px;"></i>All Faculty</h3>
+          <span id="facultyCount" style="font-size:0.82rem;color:#6c757d;"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th><th>Name</th><th>Designation</th><th>Department</th><th>Experience</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="facultyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initFacultyAdmin();
+  const cnt = document.getElementById('facultyCount');
+  const update = () => { if (cnt) cnt.textContent = `${DB.getFaculty().length} member(s)`; };
+  update();
+
+  const origDel = window.deleteFaculty;
+  window.deleteFaculty = id => { origDel(id); update(); };
+  document.getElementById('facultyForm').addEventListener('submit', () => setTimeout(update, 100));
+
+  document.getElementById('logoutBtn').addEventListener('click', e => {
+    e.preventDefault(); DB.logout(); window.location.replace('login.html');
+  });
+});
+</script>
+</body>
+</html>

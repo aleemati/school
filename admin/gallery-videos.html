@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Gallery – Sunrise Academy Admin</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">S</div>
+      <div class="sidebar-logo-text"><strong>Sunrise Academy</strong><span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="notices.html"><i class="fas fa-bell"></i> Notices</a>
+      <a href="gallery-images.html"><i class="fas fa-images"></i> Image Gallery</a>
+      <a href="gallery-videos.html" class="active"><i class="fas fa-video"></i> Video Gallery</a>
+      <a href="faculty.html"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+      <a href="results.html"><i class="fas fa-chart-bar"></i> Results</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Website</a>
+      <a href="#" id="logoutBtn" style="margin-top:6px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Video Gallery</div>
+        <div class="topbar-sub">Add YouTube videos to the public video gallery</div>
+      </div>
+      <div class="topbar-right">
+        <a href="../gallery.html" target="_blank" class="topbar-view-site"><i class="fas fa-external-link-alt"></i> View Gallery</a>
+        <div class="topbar-avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div style="display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start;">
+
+        <!-- Videos Table -->
+        <div class="admin-table-wrap">
+          <div class="admin-table-head">
+            <h3><i class="fas fa-film" style="color:#F5A623;margin-right:8px;"></i>All Videos</h3>
+            <span id="videoCount" style="font-size:0.82rem;color:#6c757d;"></span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thumbnail</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="videosTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Form -->
+        <div class="admin-form-card" style="position:sticky;top:88px;">
+          <div class="admin-form-head">
+            <h3><i class="fas fa-plus-circle" style="color:#F5A623;margin-right:8px;"></i>Add Video</h3>
+          </div>
+          <div class="admin-form-body">
+            <form id="videoForm">
+              <div style="margin-bottom:16px;">
+                <label class="admin-label">YouTube URL or Embed Link *</label>
+                <input type="text" name="embedUrl" class="admin-input" required
+                  placeholder="https://www.youtube.com/watch?v=...">
+                <p style="font-size:0.75rem;color:#adb5bd;margin-top:6px;"><i class="fab fa-youtube" style="color:#dc3545;"></i> Paste a YouTube watch URL or embed URL. Thumbnail is auto-generated.</p>
+              </div>
+              <div style="margin-bottom:16px;">
+                <label class="admin-label">Video Title *</label>
+                <input type="text" name="title" class="admin-input" required placeholder="e.g. Annual Day 2025">
+              </div>
+              <div style="margin-bottom:20px;">
+                <label class="admin-label">Description</label>
+                <textarea name="description" class="admin-textarea" placeholder="Brief description of the video..." style="min-height:80px;"></textarea>
+              </div>
+              <button type="submit" class="admin-btn admin-btn-accent" style="width:100%;justify-content:center;padding:12px;">
+                <i class="fas fa-plus"></i> Add Video
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initGalleryVideosAdmin();
+  const cnt = document.getElementById('videoCount');
+  const update = () => { if (cnt) cnt.textContent = `${DB.getVideos().length} video(s)`; };
+  update();
+
+  const origDel = window.deleteVideo;
+  window.deleteVideo = id => { origDel(id); update(); };
+  document.getElementById('videoForm').addEventListener('submit', () => setTimeout(update, 100));
+
+  document.getElementById('logoutBtn').addEventListener('click', e => {
+    e.preventDefault(); DB.logout(); window.location.replace('login.html');
+  });
+});
+</script>
+</body>
+</html>

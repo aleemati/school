@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results – Sunrise Academy</title>
+  <meta name="description" content="View academic results, board examination performance, and toppers from Sunrise Academy.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar solid" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Sunrise Academy</span>
+        <span class="nav-logo-tagline">Est. 1985 · New Delhi</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="results.html" class="active">Results</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="admin/login.html" class="nav-cta"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="notice-ticker">
+  <div class="ticker-label"><i class="fas fa-bullhorn"></i> NOTICES</div>
+  <div class="ticker-track"><div class="ticker-text" id="tickerText">Loading...</div></div>
+</div>
+
+<div class="page-header" style="margin-top:calc(var(--nav-height) + 36px);">
+  <div class="container page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span style="color:rgba(255,255,255,0.7);">Results</span>
+    </div>
+    <h1>Academic <span style="color:var(--accent);">Results</span></h1>
+    <p class="lead">Celebrating our students' outstanding achievements in board examinations.</p>
+  </div>
+</div>
+
+<!-- Achievement Banner -->
+<div style="background:var(--accent);padding:20px 0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-size:2.5rem;font-weight:800;color:var(--primary);font-family:var(--font-display);">98.7%</div>
+      <div style="font-size:0.82rem;font-weight:700;color:rgba(13,27,62,0.7);">Class XII Pass Rate (2024-25)</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:2.5rem;font-weight:800;color:var(--primary);font-family:var(--font-display);">99.2%</div>
+      <div style="font-size:0.82rem;font-weight:700;color:rgba(13,27,62,0.7);">Class X Pass Rate (2024-25)</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:2.5rem;font-weight:800;color:var(--primary);font-family:var(--font-display);">497/500</div>
+      <div style="font-size:0.82rem;font-weight:700;color:rgba(13,27,62,0.7);">School Topper Score</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:2.5rem;font-weight:800;color:var(--primary);font-family:var(--font-display);">12+</div>
+      <div style="font-size:0.82rem;font-weight:700;color:rgba(13,27,62,0.7);">State Rank Holders</div>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <!-- Filters -->
+    <div class="results-filters animate-on-scroll" style="margin-bottom:40px;">
+      <label style="font-weight:700;color:var(--primary);">Filter by Year:</label>
+      <select class="results-select" id="yearFilter">
+        <option value="all">All Years</option>
+      </select>
+      <label style="font-weight:700;color:var(--primary);">Filter by Class:</label>
+      <select class="results-select" id="classFilter">
+        <option value="all">All Classes</option>
+      </select>
+    </div>
+
+    <!-- Results Content -->
+    <div id="resultsContent"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:16px;display:inline-flex;">
+          <div class="nav-logo-icon">S</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name footer-school-name">Sunrise Academy</span>
+            <span class="nav-logo-tagline footer-tagline">Illuminating Minds, Shaping Futures</span>
+          </div>
+        </a>
+        <p>A premier educational institution in New Delhi, since <span class="footer-since">1985</span>.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Results</h4><ul><li><a href="#">Class X Results</a></li><li><a href="#">Class XII Results</a></li><li><a href="#">Toppers List</a></li><li><a href="#">Year-wise Summary</a></li></ul></div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span class="footer-address">14, Knowledge Park, New Delhi – 110001</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span class="footer-phone">+91 11 2345 6789</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span class="footer-email">info@sunriseacademy.edu.in</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="index.html">Sunrise Academy</a>. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent);"></i> for Education</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const yearSel  = document.getElementById('yearFilter');
+  const classSel = document.getElementById('classFilter');
+  const content  = document.getElementById('resultsContent');
+
+  // Populate filters
+  const years   = DB.getResultYears();
+  const classes = [...new Set(DB.getResults().map(r => r.class))];
+
+  years.forEach(y => { yearSel.innerHTML  += `<option value="${y}">${y}</option>`; });
+  classes.forEach(c => { classSel.innerHTML += `<option value="${c}">${c}</option>`; });
+
+  function renderResults() {
+    const yr = yearSel.value;
+    const cl = classSel.value;
+    let results = DB.getResults();
+    if (yr !== 'all') results = results.filter(r => r.year === yr);
+    if (cl !== 'all') results = results.filter(r => r.class === cl);
+
+    if (!results.length) {
+      content.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><h4>No results found for the selected filters.</h4></div>';
+      return;
+    }
+
+    content.innerHTML = results.map(r => `
+      <div class="result-block animate-on-scroll">
+        <div class="result-block-header">
+          <h3>${r.class} – Board Results</h3>
+          <span class="result-stat-pill">${r.year}</span>
+          <span class="result-stat-pill">${r.totalStudents} Students</span>
+          <span class="result-stat-pill high">Pass: ${r.passPercentage}%</span>
+        </div>
+
+        ${r.toppers && r.toppers.length ? `
+        <h4 style="color:var(--primary);margin-bottom:18px;font-size:1rem;">🏆 Class Toppers</h4>
+        <div class="toppers-grid">
+          ${r.toppers.map((t, i) => `
+            <div class="topper-card">
+              <div class="topper-rank rank-${i+1}">${i+1}</div>
+              <img src="${t.photo}" alt="${t.name}" class="topper-img"
+                   onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100'">
+              <div>
+                <div class="topper-name">${t.name}</div>
+                <div class="topper-marks">${t.marks}</div>
+                <span class="topper-stream">${t.stream || 'All Subjects'}</span>
+              </div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        <div class="pass-bar-wrap">
+          <span class="pass-bar-label">Overall Pass Percentage</span>
+          <div class="pass-bar-track">
+            <div class="pass-bar-fill" style="width:${r.passPercentage}%;" data-pct="${r.passPercentage}"></div>
+          </div>
+          <span class="pass-bar-pct">${r.passPercentage}%</span>
+        </div>
+      </div>`).join('');
+
+    initScrollAnimate();
+
+    // Animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.pass-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }, 400);
+  }
+
+  yearSel.addEventListener('change', renderResults);
+  classSel.addEventListener('change', renderResults);
+  renderResults();
+});
+</script>
+</body>
+</html>
